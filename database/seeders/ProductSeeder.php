@@ -16,7 +16,7 @@ class ProductSeeder extends Seeder
         $products = [
             ['name' => 'Wireless Mouse',   'price' => 2999, 'stock_quantity' => 12],
             ['name' => 'Mechanical Keyboard', 'price' => 8999, 'stock_quantity' => 5],
-            ['name' => '27" Monitor',      'price' => 19999, 'stock_quantity' => 3],
+            ['name' => '27"inch Monitor',      'price' => 19999, 'stock_quantity' => 3],
             ['name' => 'USB-C Cable',      'price' => 1299, 'stock_quantity' => 25],
             ['name' => 'Webcam HD',        'price' => 4999, 'stock_quantity' => 8],
             ['name' => 'Noise-Cancelling Headphones', 'price' => 15999, 'stock_quantity' => 4],
