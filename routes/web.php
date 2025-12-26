@@ -25,8 +25,11 @@ Route::group(['as' => 'auth.', 'middleware' => ['auth', 'verified']], function (
     Route::get('/products', [ProductController::class, 'index'])->name('product');
     Route::get('/cart',     [CartController::class, 'index'])->name('cart');
 
+    Route::post('/cart/items',          [CartController::class, 'store'])->name('cart.store');
+    Route::put('/cart/items/{item}',    [CartController::class, 'update'])->name('cart.update');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::delete('/cart/items/{item}', [CartController::class, 'destroy'])->name('cart.destroy');
 });
 
 require __DIR__ . '/auth.php';
