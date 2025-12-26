@@ -3,6 +3,7 @@
 namespace App\Actions;
 
 use App\Http\Resources\Cart\CartResource;
+use App\Jobs\Stock\LowStockAlertJob;
 use App\Models\Cart\CartItem;
 use App\Models\Product\Product;
 use Illuminate\Support\Facades\Auth;
@@ -45,6 +46,9 @@ class CartActions
                 $item->quantity = $data['quantity'];
                 $item->save();
             }
+            if ($product->stock_quantity <= 4) {
+                LowStockAlertJob::dispatch($product);
+            }
             return ['status' => true, 'message' => 'Add to cart successfully!'];
         } catch (\Exception $e) {
             Log::error('Error adding to cart: ', $e->getMessage());
@@ -57,27 +61,31 @@ class CartActions
         try {
             if ($data['quantity'] <= 0) {
                 $item->delete();
-                return ['status'=>true, 'message'=>"quantity updated successfully"];
+                return ['status' => true, 'message' => "quantity updated successfully"];
             }
-            if ($data['quantity'] > $item->product->stock_quantity){
-                return ['status'=>false, 'quantity'=>false, 'message' => 'Not enough stock.'];
+            if ($data['quantity'] > $item->product->stock_quantity) {
+                return ['status' => false, 'quantity' => false, 'message' => 'Not enough stock.'];
             }
 
             $item->update(['quantity' => $data['quantity']]);
-            return ['status'=>true, 'message'=>"quantity updated successfully"];
+            if ($item->product->stock_quantity <= 4) {
+                LowStockAlertJob::dispatch($item->product);
+            }
+            return ['status' => true, 'message' => "quantity updated successfully"];
         } catch (\Exception $e) {
-            Log::error('Error Updating Quanity: '.$e->getMessage());
-            return ['status'=>false, 'message'=>"unable to update cart"];
+            Log::error('Error Updating Quanity: ' . $e->getMessage());
+            return ['status' => false, 'message' => "unable to update cart"];
         }
     }
 
-    public function destroy(CartItem $item)  {
+    public function destroy(CartItem $item)
+    {
         try {
             $item->delete();
-            return ['status'=>true, 'message'=>'deleted successfully'];
+            return ['status' => true, 'message' => 'deleted successfully'];
         } catch (\Exception $e) {
-            Log::error('Unable to delete item from cart: ',$e->getMessage() );
-            return ['status'=>false, 'message'=>'Unable to delete item'];
+            Log::error('Unable to delete item from cart: ', $e->getMessage());
+            return ['status' => false, 'message' => 'Unable to delete item'];
         }
     }
 }
