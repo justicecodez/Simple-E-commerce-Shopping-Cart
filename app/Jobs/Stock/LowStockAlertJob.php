@@ -16,6 +16,7 @@ class LowStockAlertJob implements ShouldQueue
      * Create a new job instance.
      */
     protected Product $product;
+
     public function __construct(Product $product)
     {
         $this->product = $product;

@@ -15,15 +15,16 @@ class CartActions
     /**
      * Create a new class instance.
      */
-
     public function getCart()
     {
         try {
             $items = Auth::user()->cartItems()->with('product')->get();
+
             return ['status' => true, 'data' => CartResource::collection($items)];
         } catch (\Exception $e) {
-            Log::error('Error getting Cart Items: ' . $e->getMessage());
-            return ['status' => false, "message" => "Unable to get Cart items"];
+            Log::error('Error getting Cart Items: '.$e->getMessage());
+
+            return ['status' => false, 'message' => 'Unable to get Cart items'];
         }
     }
 
@@ -38,7 +39,7 @@ class CartActions
             }
             $item = Auth::user()->cartItems()->updateOrCreate(
                 ['product_id' => $product->id],
-                ['quantity'   => DB::raw("LEAST(quantity + {$data['quantity']}, $product->stock_quantity)")]
+                ['quantity' => DB::raw("LEAST(quantity + {$data['quantity']}, $product->stock_quantity)")]
             );
 
             // if first time, set exact quantity
@@ -49,9 +50,11 @@ class CartActions
             if ($product->stock_quantity <= 4) {
                 LowStockAlertJob::dispatch($product);
             }
+
             return ['status' => true, 'message' => 'Add to cart successfully!'];
         } catch (\Exception $e) {
             Log::error('Error adding to cart: ', $e->getMessage());
+
             return ['status' => false, 'message' => 'unable to add to cart'];
         }
     }
@@ -61,7 +64,8 @@ class CartActions
         try {
             if ($data['quantity'] <= 0) {
                 $item->delete();
-                return ['status' => true, 'message' => "quantity updated successfully"];
+
+                return ['status' => true, 'message' => 'quantity updated successfully'];
             }
             if ($data['quantity'] > $item->product->stock_quantity) {
                 return ['status' => false, 'quantity' => false, 'message' => 'Not enough stock.'];
@@ -71,10 +75,12 @@ class CartActions
             if ($item->product->stock_quantity <= 4) {
                 LowStockAlertJob::dispatch($item->product);
             }
-            return ['status' => true, 'message' => "quantity updated successfully"];
+
+            return ['status' => true, 'message' => 'quantity updated successfully'];
         } catch (\Exception $e) {
-            Log::error('Error Updating Quanity: ' . $e->getMessage());
-            return ['status' => false, 'message' => "unable to update cart"];
+            Log::error('Error Updating Quanity: '.$e->getMessage());
+
+            return ['status' => false, 'message' => 'unable to update cart'];
         }
     }
 
@@ -82,9 +88,11 @@ class CartActions
     {
         try {
             $item->delete();
+
             return ['status' => true, 'message' => 'deleted successfully'];
         } catch (\Exception $e) {
             Log::error('Unable to delete item from cart: ', $e->getMessage());
+
             return ['status' => false, 'message' => 'Unable to delete item'];
         }
     }

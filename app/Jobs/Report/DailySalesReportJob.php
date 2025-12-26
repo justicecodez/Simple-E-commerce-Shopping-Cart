@@ -30,10 +30,10 @@ class DailySalesReportJob implements ShouldQueue
             ->where('quantity', '>', 0)
             ->get()
             ->groupBy('product_id')
-            ->map(fn($rows) => [
+            ->map(fn ($rows) => [
                 'product' => $rows->first()->product->name,
-                'qty'     => $rows->sum('quantity'),
-                'revenue' => $rows->sum(fn($i) => $i->quantity * $i->product->price),
+                'qty' => $rows->sum('quantity'),
+                'revenue' => $rows->sum(fn ($i) => $i->quantity * $i->product->price),
             ]);
 
         Mail::to(env('ADMIN_EMAIL'))

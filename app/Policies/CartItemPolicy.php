@@ -4,11 +4,9 @@ namespace App\Policies;
 
 use App\Models\Cart\CartItem;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class CartItemPolicy
 {
-
     /**
      * Determine whether the user can update the model.
      */
@@ -24,5 +22,4 @@ class CartItemPolicy
     {
         return $user->id === $item->user_id;
     }
-
 }

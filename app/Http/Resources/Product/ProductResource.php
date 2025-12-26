@@ -15,12 +15,12 @@ class ProductResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'             => $this->id,
-            'name'           => $this->name,
-            'price'          => $this->price,
-            'price_fmt'      => number_format($this->price / 100, 2),
+            'id' => $this->id,
+            'name' => $this->name,
+            'price' => $this->price,
+            'price_fmt' => number_format($this->price / 100, 2),
             'stock_quantity' => $this->stock_quantity,
-            'in_stock'       => $this->stock_quantity > 0,
+            'in_stock' => $this->stock_quantity > 0,
         ];
     }
 }

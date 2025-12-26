@@ -15,11 +15,11 @@ class CartResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return  [
-            'id'          => $this->id,
-            'product'     => new ProductResource($this->product),
-            'quantity'    => $this->quantity,
-            'subtotal'    => $this->quantity * $this->product->price,
+        return [
+            'id' => $this->id,
+            'product' => new ProductResource($this->product),
+            'quantity' => $this->quantity,
+            'subtotal' => $this->quantity * $this->product->price,
             'subtotal_fmt' => number_format($this->quantity * $this->product->price / 100, 2),
         ];
     }

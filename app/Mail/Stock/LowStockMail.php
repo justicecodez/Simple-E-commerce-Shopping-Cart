@@ -4,12 +4,11 @@ namespace App\Mail\Stock;
 
 use App\Models\Product\Product;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Mail\Mailables\Address;
 
 class LowStockMail extends Mailable
 {
@@ -19,6 +18,7 @@ class LowStockMail extends Mailable
      * Create a new message instance.
      */
     protected Product $product;
+
     public function __construct(Product $product)
     {
         $this->product = $product;
