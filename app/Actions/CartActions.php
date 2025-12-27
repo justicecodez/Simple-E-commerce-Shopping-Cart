@@ -7,7 +7,6 @@ use App\Jobs\Stock\LowStockAlertJob;
 use App\Models\Cart\CartItem;
 use App\Models\Product\Product;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class CartActions
@@ -22,7 +21,7 @@ class CartActions
 
             return ['status' => true, 'data' => CartResource::collection($items)];
         } catch (\Exception $e) {
-            Log::error('Error getting Cart Items: ' . $e->getMessage());
+            Log::error('Error getting Cart Items: '.$e->getMessage());
 
             return ['status' => false, 'message' => 'Unable to get Cart items'];
         }
@@ -38,7 +37,7 @@ class CartActions
                 return ['status' => false, 'stock' => false, 'message' => 'Not enough stock'];
             }
             $item = CartItem::firstOrNew([
-                'user_id'    => Auth::id(),
+                'user_id' => Auth::id(),
                 'product_id' => $product->id,
             ]);
 
@@ -78,7 +77,7 @@ class CartActions
 
             return ['status' => true, 'message' => 'quantity updated successfully'];
         } catch (\Exception $e) {
-            Log::error('Error Updating Quanity: ' . $e->getMessage());
+            Log::error('Error Updating Quanity: '.$e->getMessage());
 
             return ['status' => false, 'message' => 'unable to update cart'];
         }
