@@ -16,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\HandleInertiaRequests::class,
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
         ]);
-        $middleware->redirectUsersTo(fn (Request $request) => route('auth.dasboard'));
+        $middleware->redirectUsersTo(fn (Request $request) => route('auth.dashboard'));
         $middleware->redirectGuestsTo(fn (Request $request) => route('login'));
         //
     })

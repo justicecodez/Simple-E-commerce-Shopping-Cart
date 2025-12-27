@@ -22,7 +22,7 @@ class CartActions
 
             return ['status' => true, 'data' => CartResource::collection($items)];
         } catch (\Exception $e) {
-            Log::error('Error getting Cart Items: '.$e->getMessage());
+            Log::error('Error getting Cart Items: ' . $e->getMessage());
 
             return ['status' => false, 'message' => 'Unable to get Cart items'];
         }
@@ -37,16 +37,16 @@ class CartActions
             if ($product->stock_quantity < $data['quantity']) {
                 return ['status' => false, 'stock' => false, 'message' => 'Not enough stock'];
             }
-            $item = Auth::user()->cartItems()->updateOrCreate(
-                ['product_id' => $product->id],
-                ['quantity' => DB::raw("LEAST(quantity + {$data['quantity']}, $product->stock_quantity)")]
-            );
+            $item = CartItem::firstOrNew([
+                'user_id'    => Auth::id(),
+                'product_id' => $product->id,
+            ]);
 
-            // if first time, set exact quantity
-            if ($item->wasRecentlyCreated) {
-                $item->quantity = $data['quantity'];
-                $item->save();
-            }
+            $newQty = min(($item->exists ? $item->quantity : 0) + $data['quantity'], $product->stock_quantity);
+
+            $item->quantity = $newQty;
+            $item->save();
+
             if ($product->stock_quantity <= 4) {
                 LowStockAlertJob::dispatch($product);
             }
@@ -78,7 +78,7 @@ class CartActions
 
             return ['status' => true, 'message' => 'quantity updated successfully'];
         } catch (\Exception $e) {
-            Log::error('Error Updating Quanity: '.$e->getMessage());
+            Log::error('Error Updating Quanity: ' . $e->getMessage());
 
             return ['status' => false, 'message' => 'unable to update cart'];
         }
