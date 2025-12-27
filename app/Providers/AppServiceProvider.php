@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Models\Cart\CartItem;
+use App\Models\Product\Product;
+use App\Observers\Product\ProductObserver;
 use App\Policies\CartItemPolicy;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Vite;
@@ -25,5 +27,6 @@ class AppServiceProvider extends ServiceProvider
     {
         Vite::prefetch(concurrency: 3);
         Gate::policies(CartItem::class, CartItemPolicy::class);
+        Product::observe(ProductObserver::class);
     }
 }
