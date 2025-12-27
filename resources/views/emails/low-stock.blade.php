@@ -3,7 +3,7 @@
 
 **{{ $product->name }}** has only **{{ $product->stock_quantity }}** unit(s) left.
 
-@component('mail::button', ['url' => route('auth.products')])
+@component('mail::button', ['url' => route('auth.product')])
 View Products
 @endcomponent
 
